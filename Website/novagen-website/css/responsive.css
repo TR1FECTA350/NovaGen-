@@ -1,0 +1,18 @@
+/* ==========================================================================
+   NovaGen — Responsive styles
+   Mobile-first: base styles in style.css target small screens,
+   and these breakpoints adjust for larger screens.
+   Breakpoints: 768px (tablet), 1024px (desktop).
+   ========================================================================== */
+
+@media (min-width: 768px) {
+  :root {
+    --container-padding: var(--space-lg);
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --container-padding: var(--space-xl);
+  }
+}

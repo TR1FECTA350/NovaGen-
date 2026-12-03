@@ -1,0 +1,154 @@
+/* ==========================================================================
+   NovaGen Renewable Energy — Global styles
+   1. Brand variables
+   2. Reset and base
+   3. Typography
+   4. Common layout
+   (Reusable components and page styles are added in later phases.)
+   ========================================================================== */
+
+
+/* 1. Brand variables
+   -------------------------------------------------------------------------- */
+:root {
+  /* Brand colours — green leads, blue supports, leaf green is an accent */
+  --color-forest-green: #07551B;
+  --color-leaf-green: #36B900;
+  --color-energy-blue: #0789D5;
+  --color-deep-blue: #004A85;
+  --color-white: #FFFFFF;
+  --color-soft-background: #F3F7F3;
+
+  /* Text colours (derived from the brand palette) */
+  --color-text: #1A2B1F;
+  --color-text-muted: #4D5D52;
+
+  /* Typography */
+  --font-heading: "Sora", "Segoe UI", Arial, sans-serif;
+  --font-body: "Inter", "Segoe UI", Arial, sans-serif;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Font sizes scale smoothly between mobile and desktop */
+  --font-size-small: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-large: 1.125rem;
+  --font-size-h4: 1.25rem;
+  --font-size-h3: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  --font-size-h2: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+  --font-size-h1: clamp(2.25rem, 1.6rem + 3vw, 3.5rem);
+
+  --line-height-body: 1.6;
+  --line-height-heading: 1.2;
+
+  /* Spacing scale */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
+
+  /* Border radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(7, 85, 27, 0.08);
+  --shadow-md: 0 6px 18px rgba(7, 85, 27, 0.12);
+  --shadow-lg: 0 16px 40px rgba(7, 85, 27, 0.16);
+
+  /* Layout */
+  --container-max-width: 1200px;
+  --container-padding: var(--space-sm);
+}
+
+
+/* 2. Reset and base
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body);
+  color: var(--color-text);
+  background-color: var(--color-white);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+a {
+  color: var(--color-forest-green);
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--color-energy-blue);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-energy-blue);
+  outline-offset: 2px;
+}
+
+
+/* 3. Typography
+   -------------------------------------------------------------------------- */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-heading);
+  color: var(--color-forest-green);
+}
+
+h1 { font-size: var(--font-size-h1); }
+h2 { font-size: var(--font-size-h2); }
+h3 { font-size: var(--font-size-h3); font-weight: var(--font-weight-semibold); }
+h4 { font-size: var(--font-size-h4); font-weight: var(--font-weight-semibold); }
+
+
+/* 4. Common layout
+   -------------------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin-inline: auto;
+  padding: var(--space-lg) var(--container-padding);
+}
