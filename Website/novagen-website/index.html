@@ -3,14 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NovaGen Renewable Energy — Compressed Biogas and Renewable Energy</title>
+  <title>NovaGen Renewable Energy | Compressed Biogas and Bio-CNG Solutions</title>
+  <meta name="description" content="NovaGen Renewable Energy Private Limited advances renewable energy through Bio-CNG solutions, organic waste valorisation and resource recovery.">
 
-  <link rel="icon" type="image/png" href="assets/logo/novagen-logo-mark.png">
+  <link rel="icon" type="image/png" href="assets/logo/novagen-logo-mark-64.png">
 
   <!-- Fonts: Sora (headings) and Inter (body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap">
+
+  <link rel="preload" as="image" href="assets/images/stock/novagen-hero.webp" type="image/webp">
 
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
@@ -19,9 +22,353 @@
   <script src="js/main.js" defer></script>
   <script src="js/navigation.js" defer></script>
 </head>
-<body>
-  <main class="container">
-    <h1>NovaGen Renewable Energy</h1>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Icon library: each icon is drawn once here and reused with <use href="#icon-name"> -->
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-energy" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></symbol>
+    <symbol id="icon-recycle" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></symbol>
+    <symbol id="icon-circular" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1-6.4 2.6"/><path d="M3 3v4h4"/><path d="M9 15c0-4 3-6 6-6 0 4-2 6-6 6z"/></symbol>
+    <symbol id="icon-plant" viewBox="0 0 24 24"><path d="M3 21V10l5 3v-3l5 3V6l8 4v11z"/><path d="M7 17h2M12 17h2M17 17h1"/></symbol>
+    <symbol id="icon-filter" viewBox="0 0 24 24"><path d="M4 4h16l-6 8v6l-4 2v-8z"/></symbol>
+    <symbol id="icon-cylinder" viewBox="0 0 24 24"><path d="M6 6c0-1.7 2.7-3 6-3s6 1.3 6 3v12c0 1.7-2.7 3-6 3s-6-1.3-6-3z"/><path d="M6 6c0 1.7 2.7 3 6 3s6-1.3 6-3"/></symbol>
+    <symbol id="icon-leaf" viewBox="0 0 24 24"><path d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16z"/><path d="M4 20 14 10"/></symbol>
+    <symbol id="icon-sprout" viewBox="0 0 24 24"><path d="M12 21v-8"/><path d="M12 13c0-4-3-6-7-6 0 4 3 6 7 6z"/><path d="M12 11c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M7 21h10"/></symbol>
+    <symbol id="icon-digester" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M5 20v-8a7 7 0 0 1 14 0v8"/><path d="M5 13h14"/></symbol>
+    <symbol id="icon-network" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7.3 10.9 16.7 6.1M7.3 13.1l9.4 4.8M19 7.5v9"/></symbol>
+    <symbol id="icon-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/><circle cx="12" cy="12" r="7"/></symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="icon-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  </svg>
+
+  <!-- ========== Header and navigation ========== -->
+  <header class="site-header site-header--overlay" data-site-header>
+    <div class="content-width site-header__inner">
+      <!-- Two versions of the same logo: white over the dark hero, full colour once the header turns white.
+           CSS shows one at a time (see .site-logo in css/style.css). -->
+      <a class="site-logo" href="index.html">
+        <img class="site-logo__light" src="assets/logo/novagen-logo-white-440.webp" alt="NovaGen Renewable Energy – Home" width="440" height="194">
+        <img class="site-logo__colour" src="assets/logo/novagen-logo-full-transparent-440.webp" alt="NovaGen Renewable Energy – Home" width="440" height="194">
+      </a>
+
+      <nav aria-label="Main">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-menu">
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+          <span class="visually-hidden">Menu</span>
+        </button>
+
+        <ul class="nav-menu" id="primary-menu">
+          <li><a class="nav-link" href="index.html" aria-current="page">Home</a></li>
+          <li><a class="nav-link" href="about.html">About</a></li>
+          <li><a class="nav-link" href="solutions.html">Solutions</a></li>
+          <li><a class="nav-link" href="technology.html">Technology</a></li>
+          <li><a class="nav-link" href="projects.html">Projects</a></li>
+          <li><a class="nav-link nav-link--cta" href="contact.html">Contact<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ========== Hero ==========
+         Licensed stock photograph (Unsplash), used as illustrative imagery only.
+         It does not show a NovaGen facility. Image and overlay are set in css/style.css (.hero). -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="content-width hero__content">
+        <p class="eyebrow eyebrow--light">Compressed Biogas · Renewable Energy</p>
+        <h1 class="hero__title" id="hero-title">Turning Waste Resources Into Renewable Energy</h1>
+        <p class="hero__text">NovaGen focuses on converting organic and agricultural residues into Compressed Biogas (CBG), combining renewable fuel production with resource recovery and circular bioenergy solutions.</p>
+        <div class="button-group">
+          <a class="button button--light" href="#solutions">Explore Our Solutions<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg></a>
+          <a class="button button--outline-light" href="contact.html">Contact Us</a>
+        </div>
+      </div>
+
+      <div class="content-width">
+        <ul class="capability-strip" aria-label="Capabilities">
+          <li><span class="capability-strip__index" aria-hidden="true">01</span>Bio-CNG</li>
+          <li><span class="capability-strip__index" aria-hidden="true">02</span>Biogas Upgradation</li>
+          <li><span class="capability-strip__index" aria-hidden="true">03</span>Compression &amp; Storage</li>
+          <li><span class="capability-strip__index" aria-hidden="true">04</span>Resource Recovery</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== About NovaGen ========== -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="content-width about">
+        <div class="about__text reveal">
+          <p class="eyebrow">About NovaGen</p>
+          <h2 id="about-title">Building Value Through Circular Bioenergy</h2>
+          <p class="lead">NovaGen Renewable Energy Private Limited is focused on advancing renewable energy through the conversion of organic and agricultural residues into Compressed Biogas (CBG).</p>
+          <p>Our approach brings together key stages of the bioenergy value chain, including feedstock utilisation, anaerobic digestion, biogas purification, compression and digestate recovery.</p>
+          <p>By connecting renewable fuel production with productive use of organic resources, we aim to support cleaner energy alternatives, resource efficiency and sustainable agricultural practices.</p>
+
+          <ul class="highlights">
+            <li><svg class="icon" aria-hidden="true"><use href="#icon-energy"/></svg>Renewable Energy</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#icon-recycle"/></svg>Waste Valorisation</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#icon-circular"/></svg>Circular Value</li>
+          </ul>
+        </div>
+
+        <!-- Licensed stock photographs (Unsplash), illustrative only; see docs/stock-image-sources.md -->
+        <figure class="about__media reveal">
+          <img class="about__image-main" src="assets/images/stock/novagen-about-main.webp" alt="Aerial view of circular biogas digester tanks with membrane roofs" width="1600" height="900" loading="lazy" decoding="async">
+          <img class="about__image-detail" src="assets/images/stock/novagen-about-detail.webp" alt="Steel process pipework with handwheel valves and a pressure gauge" width="1400" height="922" loading="lazy" decoding="async">
+          <figcaption class="media-caption">Illustrative industrial imagery</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ========== Our Solutions ========== -->
+    <section class="section section--dark" id="solutions" aria-labelledby="solutions-title">
+      <div class="content-width">
+        <div class="section-header reveal">
+          <p class="eyebrow eyebrow--light">Our Solutions</p>
+          <h2 id="solutions-title">Integrated Solutions for the CBG Value Chain</h2>
+          <p class="section-header__text">From organic resource utilisation to renewable fuel production and by-product recovery, our solutions address key stages of bioenergy development and supporting infrastructure.</p>
+        </div>
+
+        <div class="services">
+          <a class="service-featured reveal" href="solutions.html#cbg-plant-development">
+            <span class="service-featured__watermark" aria-hidden="true">01</span>
+            <span class="service__number">01</span>
+            <svg class="icon service-featured__icon" aria-hidden="true"><use href="#icon-plant"/></svg>
+            <h3 class="service-featured__title">CBG Plant Development &amp; EPC</h3>
+            <p class="service-featured__text">End-to-end engineering, procurement and construction solutions for CBG facilities, from project development through plant execution.</p>
+            <span class="service__more">Explore this service<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg></span>
+          </a>
+
+          <ul class="service-list reveal">
+            <li>
+              <a class="service-row" href="solutions.html#biogas-upgradation">
+                <span class="service__number">02</span>
+                <svg class="icon service-row__icon" aria-hidden="true"><use href="#icon-filter"/></svg>
+                <div>
+                  <h3 class="service-row__title">Biogas Upgradation &amp; Purification</h3>
+                  <span class="service-row__text">Gas treatment systems designed to remove impurities, separate carbon dioxide and increase methane concentration.</span>
+                </div>
+                <span class="service-row__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow-right"/></svg></span>
+              </a>
+            </li>
+            <li>
+              <a class="service-row" href="solutions.html#cbg-compression-storage">
+                <span class="service__number">03</span>
+                <svg class="icon service-row__icon" aria-hidden="true"><use href="#icon-cylinder"/></svg>
+                <div>
+                  <h3 class="service-row__title">CBG Compression &amp; Storage</h3>
+                  <span class="service-row__text">Compression, storage and handling infrastructure for the safe storage and onward supply of Compressed Biogas.</span>
+                </div>
+                <span class="service-row__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow-right"/></svg></span>
+              </a>
+            </li>
+            <li>
+              <a class="service-row" href="solutions.html#organic-waste-management">
+                <span class="service__number">04</span>
+                <svg class="icon service-row__icon" aria-hidden="true"><use href="#icon-leaf"/></svg>
+                <div>
+                  <h3 class="service-row__title">Organic Waste Management</h3>
+                  <span class="service-row__text">Feedstock handling and preparation solutions for the productive utilisation of organic and agricultural residues.</span>
+                </div>
+                <span class="service-row__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow-right"/></svg></span>
+              </a>
+            </li>
+            <li>
+              <a class="service-row" href="solutions.html#digestate-resource-recovery">
+                <span class="service__number">05</span>
+                <svg class="icon service-row__icon" aria-hidden="true"><use href="#icon-sprout"/></svg>
+                <div>
+                  <h3 class="service-row__title">Digestate &amp; Resource Recovery</h3>
+                  <span class="service-row__text">Integrated process solutions for digestate management and recovery of useful resources from bioenergy operations.</span>
+                </div>
+                <span class="service-row__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow-right"/></svg></span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CBG Process ========== -->
+    <section class="section section--blueprint" id="process" aria-labelledby="process-title">
+      <div class="content-width">
+        <div class="section-header reveal">
+          <p class="eyebrow">CBG Process</p>
+          <h2 id="process-title">From Organic Resources to Renewable Fuel</h2>
+          <p class="section-header__text">An integrated bioenergy process that converts biodegradable organic materials into renewable fuel while recovering value from the resulting digestate.</p>
+        </div>
+
+        <!-- Each stage node is a small SVG: an outer ring, an inner disc and a line icon.
+             The connecting flow lines are drawn in CSS (.process__stage::after). -->
+        <ol class="process reveal">
+          <li class="process__stage">
+            <svg class="process__node" viewBox="0 0 80 80" aria-hidden="true">
+              <circle class="process__ring" cx="40" cy="40" r="38"/>
+              <circle class="process__disc" cx="40" cy="40" r="30"/>
+              <use href="#icon-leaf" x="26" y="26" width="28" height="28"/>
+            </svg>
+            <span class="process__number">01</span>
+            <h3 class="process__title">Organic &amp; Agricultural Residues</h3>
+            <p class="process__text">Collection, handling and preparation of feedstocks such as paddy straw, cow dung, Napier grass and press mud.</p>
+          </li>
+          <li class="process__stage">
+            <svg class="process__node" viewBox="0 0 80 80" aria-hidden="true">
+              <circle class="process__ring" cx="40" cy="40" r="38"/>
+              <circle class="process__disc" cx="40" cy="40" r="30"/>
+              <use href="#icon-digester" x="26" y="26" width="28" height="28"/>
+            </svg>
+            <span class="process__number">02</span>
+            <h3 class="process__title">Anaerobic Digestion</h3>
+            <p class="process__text">Biodegradable organic matter is broken down under controlled, oxygen-free conditions to generate raw biogas.</p>
+          </li>
+          <li class="process__stage">
+            <svg class="process__node" viewBox="0 0 80 80" aria-hidden="true">
+              <circle class="process__ring" cx="40" cy="40" r="38"/>
+              <circle class="process__disc" cx="40" cy="40" r="30"/>
+              <use href="#icon-filter" x="26" y="26" width="28" height="28"/>
+            </svg>
+            <span class="process__number">03</span>
+            <h3 class="process__title">Biogas Upgradation &amp; Purification</h3>
+            <p class="process__text">Raw biogas is treated to remove impurities and carbon dioxide, increasing its methane concentration.</p>
+          </li>
+          <li class="process__stage">
+            <svg class="process__node" viewBox="0 0 80 80" aria-hidden="true">
+              <circle class="process__ring" cx="40" cy="40" r="38"/>
+              <circle class="process__disc" cx="40" cy="40" r="30"/>
+              <use href="#icon-cylinder" x="26" y="26" width="28" height="28"/>
+            </svg>
+            <span class="process__number">04</span>
+            <h3 class="process__title">Compression &amp; Storage</h3>
+            <p class="process__text">Upgraded gas is compressed and stored for onward handling and supply.</p>
+          </li>
+          <li class="process__stage process__stage--output">
+            <svg class="process__node" viewBox="0 0 80 80" aria-hidden="true">
+              <circle class="process__ring" cx="40" cy="40" r="38"/>
+              <circle class="process__disc" cx="40" cy="40" r="30"/>
+              <use href="#icon-energy" x="26" y="26" width="28" height="28"/>
+            </svg>
+            <span class="process__number">05</span>
+            <h3 class="process__title">Bio-CNG &amp; Digestate Recovery</h3>
+            <p class="process__text">Compressed Biogas is produced as a renewable fuel, while digestate is processed for potential manure and agricultural applications, subject to applicable quality requirements.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ========== Why NovaGen ========== -->
+    <section class="section section--dark" id="why-novagen" aria-labelledby="why-title">
+      <div class="content-width why">
+        <div class="why__intro reveal">
+          <p class="eyebrow eyebrow--light">Our Approach</p>
+          <h2 class="why__title" id="why-title">Why NovaGen</h2>
+          <p class="lead">An integrated approach to Bio-CNG, connecting process engineering with renewable fuel production and resource recovery.</p>
+        </div>
+
+        <ol class="why__list reveal">
+          <li class="why__item">
+            <div class="why__item-top">
+              <span class="why__icon" aria-hidden="true"><svg class="icon"><use href="#icon-network"/></svg></span>
+              <span class="why__number">01</span>
+            </div>
+            <h3 class="why__item-title">Integrated Solutions</h3>
+            <p>Connecting feedstock handling, digestion, gas purification and compression across the CBG value chain.</p>
+          </li>
+          <li class="why__item">
+            <div class="why__item-top">
+              <span class="why__icon" aria-hidden="true"><svg class="icon"><use href="#icon-gear"/></svg></span>
+              <span class="why__number">02</span>
+            </div>
+            <h3 class="why__item-title">Engineering Focus</h3>
+            <p>Bringing together process systems, plant infrastructure and operational requirements in bioenergy development.</p>
+          </li>
+          <li class="why__item">
+            <div class="why__item-top">
+              <span class="why__icon" aria-hidden="true"><svg class="icon"><use href="#icon-recycle"/></svg></span>
+              <span class="why__number">03</span>
+            </div>
+            <h3 class="why__item-title">Resource Recovery</h3>
+            <p>Extending the value of organic feedstocks through renewable fuel production and digestate utilisation.</p>
+          </li>
+          <li class="why__item">
+            <div class="why__item-top">
+              <span class="why__icon" aria-hidden="true"><svg class="icon"><use href="#icon-circular"/></svg></span>
+              <span class="why__number">04</span>
+            </div>
+            <h3 class="why__item-title">Circular Thinking</h3>
+            <p>Linking organic waste valorisation with renewable energy and more resource-efficient agricultural practices.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ========== Contact call to action ==========
+         The background texture is a licensed stock photograph (Unsplash), see css/style.css (.cta-panel). -->
+    <section class="section" aria-labelledby="cta-title">
+      <div class="content-width">
+        <div class="cta-panel reveal">
+          <div>
+            <h2 id="cta-title">Let's Build a More Resource-Efficient Energy Future</h2>
+            <p>Connect with NovaGen to discuss CBG projects, bioenergy infrastructure and organic resource utilisation.</p>
+          </div>
+          <a class="button button--light" href="contact.html">Get in Touch<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg></a>
+        </div>
+      </div>
+    </section>
+
   </main>
+
+  <!-- ========== Footer ========== -->
+  <footer class="site-footer">
+    <div class="content-width footer-grid">
+      <div class="footer-brand">
+        <img class="footer-logo" src="assets/logo/novagen-logo-white-440.webp" alt="NovaGen Renewable Energy Private Limited" width="440" height="194" loading="lazy">
+        <p>Advancing renewable energy through Bio-CNG solutions, organic waste valorisation and resource recovery.</p>
+      </div>
+
+      <nav aria-label="Quick links">
+        <h2 class="footer-column__title">Quick Links</h2>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="solutions.html">Solutions</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Solutions">
+        <h2 class="footer-column__title">Solutions</h2>
+        <ul class="footer-links">
+          <li><a href="solutions.html#cbg-plant-development">CBG Plant Development &amp; EPC</a></li>
+          <li><a href="solutions.html#biogas-upgradation">Biogas Upgradation &amp; Purification</a></li>
+          <li><a href="solutions.html#cbg-compression-storage">CBG Compression &amp; Storage</a></li>
+          <li><a href="solutions.html#organic-waste-management">Organic Waste Management</a></li>
+          <li><a href="solutions.html#digestate-resource-recovery">Digestate &amp; Resource Recovery</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="footer-column__title">Contact</h2>
+        <!-- TODO: Add the confirmed company email address here (do not publish until supplied). -->
+        <!-- TODO: Add the confirmed registered office address here (do not publish until supplied). -->
+        <!-- No telephone number is to be displayed. -->
+        <ul class="footer-links">
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="content-width footer-bottom">
+      <div class="footer-bottom-inner">
+        <p>&copy; 2026 NovaGen Renewable Energy Private Limited. All rights reserved.</p>
+        <a class="back-to-top" href="#top">Back to top<svg class="icon" aria-hidden="true"><use href="#icon-arrow-up"/></svg></a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

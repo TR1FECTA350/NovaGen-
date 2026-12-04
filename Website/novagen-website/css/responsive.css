@@ -5,14 +5,246 @@
    Breakpoints: 768px (tablet), 1024px (desktop).
    ========================================================================== */
 
+/* Tablet and up
+   -------------------------------------------------------------------------- */
 @media (min-width: 768px) {
   :root {
     --container-padding: var(--space-lg);
+    --section-padding: var(--space-2xl);
+  }
+
+  /* About: highlights in one row, separated by thin dividers */
+  .highlights {
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    gap: 0;
+  }
+
+  .highlights li + li {
+    margin-left: var(--space-md);
+    padding-left: var(--space-md);
+    border-left: 1px solid var(--color-border);
+  }
+
+  .about__media {
+    padding-left: var(--space-xl);
+  }
+
+  .service-row {
+    grid-template-columns: 2.5rem 1.5rem 1fr 2.5rem;
+    gap: var(--space-sm);
+    padding-inline: var(--space-sm);
+  }
+
+  /* Hero capability band: four columns separated by fine dividers */
+  .capability-strip {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+
+  .capability-strip li + li {
+    padding-left: var(--space-md);
+    border-left: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  /* CBG process: two rows (3 + 2), node above the text, flow lines run across */
+  .process {
+    --process-gap: var(--space-lg);
+
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: var(--space-xl);
+  }
+
+  .process__stage {
+    grid-template-columns: 1fr;
+  }
+
+  .process__node {
+    grid-row: auto;
+    margin-bottom: var(--space-sm);
+  }
+
+  .process__stage:not(:last-child)::after {
+    top: calc(var(--node-size) / 2 - 1px);
+    bottom: auto;
+    left: calc(var(--node-size) + 0.75rem);
+    right: calc(-1 * var(--process-gap) + 0.75rem);
+    width: auto;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-leaf-green), var(--color-energy-blue));
+  }
+
+  /* Stage 3 ends the first row, so it has no line to its right */
+  .process__stage:nth-child(3)::after {
+    display: none;
+  }
+
+  /* Why NovaGen: feature panels in a 2×2 grid */
+  .why__list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
+
+/* Desktop and up
+   -------------------------------------------------------------------------- */
 @media (min-width: 1024px) {
   :root {
     --container-padding: var(--space-xl);
+    --section-padding: clamp(6rem, 7.5vw, 9rem);
+    --header-height: 92px;
+  }
+
+  .site-logo img {
+    height: 4.25rem;
+  }
+
+  /* Navigation: full menu in the header, no toggle button */
+  .nav-toggle {
+    display: none;
+  }
+
+  .nav-menu {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: clamp(1.25rem, 2.4vw, 2.5rem);
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .nav-link {
+    position: relative;
+    padding-block: var(--space-xs);
+  }
+
+  /* Lime underline that grows on hover and marks the current page */
+  .nav-link:not(.nav-link--cta)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background-color: var(--color-leaf-green);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition-base);
+  }
+
+  .nav-link:hover::after,
+  .nav-link:focus-visible::after,
+  .nav-link[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+
+  .nav-link--cta {
+    margin-top: 0;
+    margin-left: var(--space-sm);
+    padding-block: 0.75rem;
+  }
+
+  /* Transparent header over the hero: light links and a white Contact button */
+  .site-header--overlay:not(.is-scrolled) .nav-link {
+    color: var(--color-white);
+  }
+
+  .site-header--overlay:not(.is-scrolled) .nav-link:hover,
+  .site-header--overlay:not(.is-scrolled) .nav-link[aria-current="page"] {
+    color: var(--color-text-on-dark);
+  }
+
+  .site-header--overlay:not(.is-scrolled) .nav-link--cta {
+    --icon-colour: var(--color-energy-blue); /* white button over the hero */
+    background-color: var(--color-white);
+    color: var(--color-forest-green);
+  }
+
+  .site-header--overlay:not(.is-scrolled) .nav-link--cta:hover {
+    background-color: var(--color-soft-background);
+    color: var(--color-forest-green);
+  }
+
+  /* Hero: text on the left, so the overlay is darkest on the left */
+  .hero::after {
+    background:
+      linear-gradient(90deg, rgba(3, 36, 12, 0.95) 0%, rgba(4, 58, 18, 0.9) 45%, rgba(4, 58, 18, 0.45) 70%, rgba(4, 58, 18, 0.15) 100%),
+      linear-gradient(0deg, rgba(3, 36, 12, 0.85) 0%, rgba(3, 36, 12, 0) 30%),
+      linear-gradient(180deg, rgba(3, 36, 12, 0.6) 0%, rgba(3, 36, 12, 0) 45%), /* keeps the header links readable */
+      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px); /* faint vertical guide lines */
+    background-size: auto, auto, auto, calc(100% / 6) 100%;
+  }
+
+  /* About: narrow text column, wide image column */
+  .about {
+    grid-template-columns: 5fr 7fr;
+    gap: clamp(3rem, 6vw, 7rem);
+  }
+
+  /* The photographs extend into the right-hand gutter for a bolder, asymmetric layout */
+  .about__media {
+    margin-right: calc(-1 * var(--page-gutter));
+  }
+
+  .about__media .media-caption {
+    padding-right: var(--page-gutter); /* caption stays aligned with the content edge */
+  }
+
+  .about__media:hover .about__image-main {
+    transform: scale(1.015);
+  }
+
+  .highlights {
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+  }
+
+  .highlights li + li {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  /* Solutions: featured service beside the list */
+  .services {
+    grid-template-columns: 5fr 7fr;
+    align-items: stretch;
+    gap: clamp(2.5rem, 4vw, 5rem);
+  }
+
+  /* CBG process: one horizontal row of five stages */
+  .process {
+    --node-size: 5.5rem;
+    --process-gap: clamp(1.5rem, 2.5vw, 3rem);
+
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .process__stage:nth-child(3)::after {
+    display: block;
+  }
+
+  /* Why NovaGen: heading on the left, features on the right */
+  .why {
+    grid-template-columns: 4fr 7fr;
+    align-items: center;
+    gap: clamp(2.5rem, 5vw, 6rem);
+  }
+
+  /* Contact panel: text on the left, button on the right */
+  .cta-panel {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    padding: clamp(4rem, 6vw, 7rem) clamp(3rem, 6vw, 7rem);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1.4fr 1fr 1.4fr 1fr;
   }
 }

@@ -4,7 +4,9 @@
    2. Reset and base
    3. Typography
    4. Common layout
-   (Reusable components and page styles are added in later phases.)
+   5. Reusable components
+   6. Homepage sections
+   Breakpoints live in responsive.css; motion lives in animations.css.
    ========================================================================== */
 
 
@@ -19,9 +21,17 @@
   --color-white: #FFFFFF;
   --color-soft-background: #F3F7F3;
 
+  /* Derived shades (from the brand palette) */
+  --color-forest-dark: #043A12;
+  --color-forest-panel: #135E26; /* slightly lighter than forest green, for panels on it */
+  --color-forest-ink: #03240C;
+  --color-blue-dark: #003A6A;
+  --color-border: #DCE6DD;
+
   /* Text colours (derived from the brand palette) */
   --color-text: #1A2B1F;
   --color-text-muted: #4D5D52;
+  --color-text-on-dark: rgba(255, 255, 255, 0.85);
 
   /* Typography */
   --font-heading: "Sora", "Segoe UI", Arial, sans-serif;
@@ -38,8 +48,9 @@
   --font-size-large: 1.125rem;
   --font-size-h4: 1.25rem;
   --font-size-h3: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
-  --font-size-h2: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+  --font-size-h2: clamp(2rem, 1.3rem + 2.6vw, 3.5rem);
   --font-size-h1: clamp(2.25rem, 1.6rem + 3vw, 3.5rem);
+  --font-size-display: clamp(2.5rem, 1.2rem + 5vw, 6rem); /* homepage hero */
 
   --line-height-body: 1.6;
   --line-height-heading: 1.2;
@@ -62,9 +73,19 @@
   --shadow-md: 0 6px 18px rgba(7, 85, 27, 0.12);
   --shadow-lg: 0 16px 40px rgba(7, 85, 27, 0.16);
 
-  /* Layout */
+  /* Layout
+     Inner pages use .container (1200px). The homepage uses .content-width:
+     a wider 1720px layout with fluid gutters of about 5% of the screen width. */
   --container-max-width: 1200px;
   --container-padding: var(--space-sm);
+  --content-max-width: 1720px;
+  --page-gutter: clamp(1.25rem, 5vw, 7.5rem);
+  --text-max-width: 38rem; /* comfortable paragraph line length */
+  --section-padding: var(--space-xl);
+  --header-height: 72px;
+
+  /* Motion */
+  --transition-base: 0.25s ease;
 }
 
 
@@ -125,6 +146,15 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
+/* On dark backgrounds a white outline is easier to see */
+.hero :focus-visible,
+.section--dark :focus-visible,
+.site-footer :focus-visible,
+.cta-panel :focus-visible,
+.site-header--overlay:not(.is-scrolled, .is-menu-open) :focus-visible {
+  outline-color: var(--color-white);
+}
+
 
 /* 3. Typography
    -------------------------------------------------------------------------- */
@@ -139,16 +169,1040 @@ h4 {
 }
 
 h1 { font-size: var(--font-size-h1); }
-h2 { font-size: var(--font-size-h2); }
+h2 { font-size: var(--font-size-h2); letter-spacing: -0.015em; }
 h3 { font-size: var(--font-size-h3); font-weight: var(--font-weight-semibold); }
 h4 { font-size: var(--font-size-h4); font-weight: var(--font-weight-semibold); }
 
 
+p + p {
+  margin-top: var(--space-sm);
+}
+
+
 /* 4. Common layout
    -------------------------------------------------------------------------- */
-.container {
+/* Shared page width. .container also adds top and bottom spacing (used by the
+   simple inner pages). .content-width is width only, for homepage sections,
+   header and footer, which set their own vertical spacing. */
+.container,
+.content-width {
   width: 100%;
-  max-width: var(--container-max-width);
+  max-width: var(--layout-max-width);
   margin-inline: auto;
-  padding: var(--space-lg) var(--container-padding);
+  padding-inline: var(--layout-gutter);
+}
+
+.container {
+  --layout-max-width: var(--container-max-width);
+  --layout-gutter: var(--container-padding);
+
+  padding-block: var(--space-lg);
+}
+
+.content-width {
+  --layout-max-width: var(--content-max-width);
+  --layout-gutter: var(--page-gutter);
+}
+
+.section {
+  padding-block: var(--section-padding);
+  /* Keeps section headings clear of the fixed header when jumped to */
+  scroll-margin-top: var(--header-height);
+}
+
+.section--dark {
+  background-color: var(--color-forest-green);
+  color: var(--color-text-on-dark);
+}
+
+.section--dark h2,
+.section--dark h3 {
+  color: var(--color-white);
+}
+
+.section-header {
+  max-width: 720px;
+  margin-bottom: var(--space-lg);
+}
+
+/* Short introduction under a section heading */
+.section-header__text {
+  margin-top: var(--space-sm);
+  color: var(--color-text-muted);
+}
+
+.section--dark .section-header__text {
+  color: var(--color-text-on-dark);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+
+/* 5. Reusable components
+   -------------------------------------------------------------------------- */
+
+/* Skip link: hidden until focused with the keyboard */
+.skip-link {
+  position: absolute;
+  top: var(--space-xs);
+  left: var(--space-xs);
+  z-index: 200;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-white);
+  font-weight: var(--font-weight-semibold);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* Icons: line drawings from the SVG sprite in index.html */
+.icon-sprite {
+  display: none;
+}
+
+/* Icon colour depends on the background: Energy Blue on light backgrounds (the
+   default), Leaf Green on dark green and blue backgrounds (set via --icon-colour). */
+.icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  fill: none;
+  stroke: var(--icon-colour, var(--color-energy-blue));
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.section--dark,
+.site-footer,
+.nav-link--cta {
+  --icon-colour: var(--color-leaf-green);
+}
+
+/* Small label above section headings */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-xs);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-forest-green);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 1.5rem;
+  height: 2px;
+  background-color: var(--color-leaf-green);
+}
+
+/* Buttons */
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 3.25rem;
+  padding: 0.875rem 1.75rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  transition: background-color var(--transition-base), color var(--transition-base), border-color var(--transition-base);
+}
+
+.button .icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  transition: transform var(--transition-base);
+}
+
+.button:hover .icon,
+.button:focus-visible .icon {
+  transform: translateX(3px);
+}
+
+.button--light {
+  background-color: var(--color-white);
+  color: var(--color-forest-green);
+}
+
+.button--light:hover,
+.button--light:focus-visible {
+  background-color: var(--color-soft-background);
+  color: var(--color-forest-green);
+}
+
+.button--outline-light {
+  border-color: rgba(255, 255, 255, 0.8);
+  color: var(--color-white);
+}
+
+.button--outline-light:hover,
+.button--outline-light:focus-visible {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: var(--color-white);
+}
+
+/* Logo: the full-colour version is the default (white header).
+   Over the dark homepage hero, the white version is shown instead. */
+.site-logo {
+  display: inline-flex;
+  align-items: center;
+}
+
+.site-logo img {
+  width: auto;
+  height: 3rem;
+}
+
+.site-logo__light {
+  display: none;
+}
+
+.site-header--overlay:not(.is-scrolled, .is-menu-open) .site-logo__light {
+  display: block;
+}
+
+.site-header--overlay:not(.is-scrolled, .is-menu-open) .site-logo__colour {
+  display: none;
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-sm);
+  transition: background-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+/* Homepage variant: sits transparently over the hero until the page scrolls */
+.site-header--overlay {
+  position: fixed;
+  width: 100%;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.site-header--overlay.is-scrolled,
+.site-header--overlay.is-menu-open {
+  background-color: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 1px 0 var(--color-border), var(--shadow-sm);
+  backdrop-filter: blur(12px);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-height);
+}
+
+/* Navigation (mobile first: menu opens as a panel below the header) */
+.nav-toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0.625rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-forest-green);
+  cursor: pointer;
+}
+
+.site-header--overlay .nav-toggle {
+  color: var(--color-white);
+}
+
+.site-header--overlay.is-scrolled .nav-toggle,
+.site-header--overlay.is-menu-open .nav-toggle {
+  color: var(--color-forest-green);
+}
+
+.nav-toggle__bar {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background-color: currentColor;
+  transition: transform var(--transition-base), opacity var(--transition-base);
+}
+
+/* Turn the three bars into an X while the menu is open */
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.nav-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding: var(--space-xs) var(--page-gutter) var(--space-md);
+  list-style: none;
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-md);
+}
+
+.is-menu-open .nav-menu {
+  display: block;
+}
+
+.nav-link {
+  display: block;
+  padding: 0.75rem 0;
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.nav-link:hover,
+.nav-link:focus-visible,
+.nav-link[aria-current="page"] {
+  color: var(--color-forest-green);
+}
+
+.nav-link--cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: var(--space-xs);
+  padding-inline: 1.375rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-forest-green);
+  color: var(--color-white);
+}
+
+.nav-link--cta .icon {
+  width: 1rem;
+  height: 1rem;
+  transition: transform var(--transition-base);
+}
+
+.nav-link--cta:hover .icon {
+  transform: translateX(3px);
+}
+
+.nav-link--cta:hover,
+.nav-link--cta:focus-visible {
+  background-color: var(--color-forest-dark);
+  color: var(--color-white);
+}
+
+
+/* Light variant of the section label, for dark backgrounds */
+.eyebrow--light {
+  color: var(--color-white);
+}
+
+/* Larger introductory paragraph */
+.lead {
+  font-size: var(--font-size-large);
+}
+
+/* Small caption under illustrative photographs */
+.media-caption {
+  max-width: 45%; /* stays clear of the overlapping detail photo on the left */
+  margin: var(--space-sm) 0 0 auto;
+  font-size: 0.8125rem;
+  text-align: right;
+  color: var(--color-text-muted);
+}
+
+
+/* 6. Homepage sections
+   -------------------------------------------------------------------------- */
+
+/* Hero
+   Licensed stock photograph, used as illustrative imagery only.
+   It is mirrored in CSS (the file itself is unchanged) so the digester sits
+   to the right of the text. The overlay keeps the white text readable. */
+.hero {
+  position: relative;
+  isolation: isolate; /* keeps the photo and overlay layers behind the content */
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding-top: var(--header-height);
+  overflow: hidden;
+  color: var(--color-white);
+  background-color: var(--color-forest-dark);
+}
+
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.hero::before {
+  z-index: -2;
+  background: url("../assets/images/stock/novagen-hero.webp") 38% 62% / cover no-repeat;
+  transform: scaleX(-1);
+}
+
+/* Mobile: text spans the full width, so the overlay is even and darkest at the bottom */
+.hero::after {
+  z-index: -1;
+  background: linear-gradient(0deg, rgba(3, 36, 12, 0.95) 0%, rgba(4, 58, 18, 0.78) 45%, rgba(4, 58, 18, 0.55) 100%);
+}
+
+.hero__content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: var(--space-xl);
+}
+
+.hero .eyebrow {
+  margin-bottom: var(--space-md);
+}
+
+.hero__title {
+  max-width: 15ch;
+  font-size: var(--font-size-display);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: var(--color-white);
+}
+
+.hero__text {
+  max-width: 36rem;
+  margin-block: var(--space-lg) var(--space-xl);
+  font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem);
+  line-height: 1.65;
+  color: var(--color-text-on-dark);
+}
+
+/* Capability strip along the bottom of the hero */
+/* Two columns on mobile, four on wider screens (see responsive.css) */
+.capability-strip {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-sm) var(--space-md);
+  margin: 0;
+  padding: var(--space-md) 0 var(--space-lg);
+  list-style: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-white);
+}
+
+.capability-strip li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.capability-strip__index {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--color-leaf-green);
+}
+
+/* About */
+.about {
+  display: grid;
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+.about h2 {
+  margin-bottom: var(--space-md);
+}
+
+.about__text p:not(.eyebrow) {
+  max-width: var(--text-max-width);
+}
+
+.about__text p:not(.eyebrow, .lead) {
+  color: var(--color-text-muted);
+}
+
+.highlights {
+  display: grid;
+  gap: var(--space-sm);
+  margin: var(--space-lg) 0 0;
+  padding: var(--space-md) 0 0;
+  list-style: none;
+  border-top: 1px solid var(--color-border);
+}
+
+.highlights li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-forest-green);
+}
+
+/* Large photo with a smaller photo overlapping its lower-left corner */
+.about__media {
+  position: relative;
+  margin: 0;
+  padding: 0 0 var(--space-xl) var(--space-md);
+}
+
+.about__image-main,
+.about__image-detail {
+  aspect-ratio: 4 / 3;
+  transition: transform 0.6s ease;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.about__image-main {
+  width: 100%;
+}
+
+.about__image-detail {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 48%;
+  border: 6px solid var(--color-white);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Solutions: one featured service plus a numbered list, on the deep forest green
+   section background (.section--dark). Dividers are translucent white; numbers,
+   icons and hover accents are lime green. */
+.services {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.service__number {
+  font-family: var(--font-heading);
+  font-size: 1.25rem; /* large enough to read clearly in lime on green */
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.04em;
+  color: var(--color-leaf-green);
+}
+
+.service-featured {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-height: 22rem;
+  padding: var(--space-lg);
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 3px 0 var(--color-leaf-green), 0 24px 48px rgba(3, 36, 12, 0.35);
+  text-decoration: none;
+  color: var(--color-white);
+  background-color: var(--color-deep-blue);
+  /* faint engineering grid */
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+  transition: background-color var(--transition-base);
+}
+
+.service-featured:hover,
+.service-featured:focus-visible {
+  background-color: var(--color-blue-dark);
+  color: var(--color-white);
+}
+
+/* Large outlined numeral behind the featured service (decorative) */
+.service-featured__watermark {
+  position: absolute;
+  right: -0.06em;
+  bottom: -0.22em;
+  font-family: var(--font-heading);
+  font-size: clamp(9rem, 6rem + 8vw, 16rem);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+}
+
+.service-featured .service__number {
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--color-leaf-green);
+}
+
+.service-featured__icon {
+  width: 3rem;
+  height: 3rem;
+  stroke-width: 1.25;
+}
+
+.service-featured__title {
+  font-size: var(--font-size-h3);
+  color: var(--color-white);
+}
+
+.service-featured__text {
+  max-width: 26rem;
+  color: var(--color-text-on-dark);
+}
+
+.service__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: var(--space-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.service-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.service-list li {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.service-row {
+  display: grid;
+  grid-template-columns: 1.75rem 1.25rem 1fr 2.25rem; /* wider columns from 768px */
+  align-items: center;
+  gap: 0.75rem;
+  padding: var(--space-md) 0;
+  text-decoration: none;
+  color: inherit;
+  transition: background-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.service-row:hover,
+.service-row:focus-visible {
+  background-color: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 3px 0 0 var(--color-leaf-green);
+  color: inherit;
+}
+
+.service-row__title {
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem);
+}
+
+.service-row__text {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.9375rem;
+  color: var(--color-text-on-dark);
+}
+
+/* The arrow gets a solid backing in the panel colour, and sits above the
+   watermark, so the gridlines and the outlined "01" never cross behind it. */
+.service__more .icon {
+  position: relative;
+  width: 1.25rem;
+  height: 1.25rem;
+  background-color: var(--color-deep-blue);
+  transition: transform var(--transition-base), background-color var(--transition-base);
+}
+
+.service-featured:hover .service__more .icon {
+  transform: translateX(4px);
+}
+
+.service-featured:hover .service__more .icon,
+.service-featured:focus-visible .service__more .icon {
+  background-color: var(--color-blue-dark); /* follows the panel's hover/focus colour */
+}
+
+/* Arrow inside a thin circle; the circle fills on hover */
+.service-row__arrow {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  transition: background-color var(--transition-base), border-color var(--transition-base);
+}
+
+.service-row__arrow .icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  transition: stroke var(--transition-base);
+}
+
+.service-row:hover .service-row__arrow,
+.service-row:focus-visible .service-row__arrow {
+  border-color: var(--color-leaf-green);
+  background-color: var(--color-leaf-green);
+  --icon-colour: var(--color-forest-ink); /* dark arrow on the lime circle */
+}
+
+/* CBG process: white section with a faint blueprint grid */
+.section--blueprint {
+  border-block: 1px solid var(--color-border);
+  background-color: var(--color-white);
+  background-image:
+    linear-gradient(rgba(0, 74, 133, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 74, 133, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Mobile: vertical timeline, with the node on the left and the text beside it */
+.process {
+  --node-size: 4rem;
+  --process-gap: var(--space-lg);
+
+  display: grid;
+  gap: var(--process-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.process__stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--node-size) 1fr;
+  column-gap: var(--space-md);
+  align-content: start;
+}
+
+.process__node {
+  grid-row: span 3;
+  width: var(--node-size);
+  height: var(--node-size);
+}
+
+.process__ring {
+  fill: none;
+  stroke: var(--color-energy-blue);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.process__disc {
+  fill: var(--color-white);
+  stroke: var(--color-forest-green);
+  stroke-width: 2;
+}
+
+.process__node use {
+  fill: none;
+  stroke: var(--color-forest-green);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The final stage is the output, so its node is filled */
+.process__stage--output .process__disc {
+  fill: var(--color-forest-green);
+}
+
+.process__stage--output .process__node use {
+  stroke: var(--color-white);
+}
+
+.process__number {
+  font-family: var(--font-heading);
+  font-size: 2.25rem;
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  color: var(--color-deep-blue);
+}
+
+.process__title {
+  margin-top: 0.375rem;
+  font-size: var(--font-size-large);
+}
+
+.process__text {
+  max-width: 22rem;
+  margin-top: var(--space-xs);
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+}
+
+/* Flow line to the next stage (vertical on mobile) */
+.process__stage:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--node-size) + 0.5rem);
+  bottom: calc(-1 * var(--process-gap) + 0.5rem);
+  left: calc(var(--node-size) / 2 - 1px);
+  width: 2px;
+  background: linear-gradient(var(--color-leaf-green), var(--color-energy-blue));
+  transform-origin: 0 0;
+}
+
+/* Why NovaGen: editorial layout on dark green, with soft light from the top left
+   and faint vertical guide lines */
+#why-novagen {
+  background-image:
+    radial-gradient(ellipse 60% 80% at 0% 0%, rgba(54, 185, 0, 0.16), transparent 70%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: auto, calc(100% / 6) 100%;
+}
+
+.why {
+  display: grid;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.why__title {
+  font-size: clamp(2.75rem, 1.6rem + 4vw, 5rem);
+  letter-spacing: -0.02em;
+}
+
+.why__intro .lead {
+  max-width: 28rem;
+  margin-top: var(--space-md);
+}
+
+/* Four feature panels: one column on mobile, a 2×2 grid from 768px */
+.why__list {
+  display: grid;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each panel is a solid, slightly lighter green than the section (solid so the
+   section's glow never shows through and lowers contrast), with a fine border.
+   On hover the border turns lime and a lime line grows along the top edge. */
+.why__item {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-forest-panel);
+  transition: border-color var(--transition-base);
+}
+
+.why__item::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background-color: var(--color-leaf-green);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.why__item:hover {
+  border-color: rgba(54, 185, 0, 0.45);
+}
+
+.why__item:hover::before {
+  transform: scaleX(1);
+}
+
+/* Icon on the left, number on the right */
+.why__item-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--space-lg);
+}
+
+.why__icon {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-sm);
+}
+
+.why__icon .icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  stroke-width: 1.5;
+}
+
+.why__number {
+  font-family: var(--font-heading);
+  font-size: clamp(2.25rem, 1.8rem + 1.2vw, 3rem);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  color: var(--color-leaf-green);
+}
+
+.why__item-title {
+  margin-bottom: var(--space-xs);
+  font-size: var(--font-size-h4);
+}
+
+.why__item p {
+  max-width: 24rem;
+}
+
+/* Contact call to action: dark panel with a faint photographic texture */
+.cta-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  gap: var(--space-lg);
+  justify-items: start;
+  padding: var(--space-xl) var(--space-lg);
+  border-radius: var(--radius-md);
+  color: var(--color-text-on-dark);
+  background-color: var(--color-forest-dark);
+}
+
+/* Licensed stock photograph at low visibility, in greyscale so it reads as texture */
+.cta-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("../assets/images/stock/novagen-contact-cta.webp") center 70% / cover no-repeat;
+  filter: grayscale(1);
+  opacity: 0.18;
+}
+
+.cta-panel h2 {
+  max-width: 20ch;
+  color: var(--color-white);
+}
+
+.cta-panel p {
+  max-width: 36rem;
+  margin-top: var(--space-sm);
+}
+
+/* Footer */
+.site-footer {
+  padding-top: var(--space-xl);
+  border-top: 3px solid var(--color-leaf-green);
+  background-color: var(--color-forest-ink);
+  color: var(--color-text-on-dark);
+}
+
+.footer-grid {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.footer-logo {
+  width: auto;
+  height: 4.25rem;
+}
+
+.footer-brand p {
+  max-width: 340px;
+  margin-top: var(--space-md);
+}
+
+.footer-column__title {
+  margin-bottom: var(--space-sm);
+  font-family: var(--font-body);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-white);
+}
+
+.footer-links {
+  display: grid;
+  gap: var(--space-xs);
+  padding: 0;
+  list-style: none;
+}
+
+.footer-links a {
+  color: var(--color-text-on-dark);
+  text-decoration: none;
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  color: var(--color-white);
+  text-decoration: underline;
+}
+
+/* Bottom row: copyright and back-to-top link. The divider sits inside the
+   content width so it lines up with the columns above. */
+.footer-bottom {
+  margin-top: var(--space-xl);
+  padding-bottom: var(--space-md);
+  font-size: var(--font-size-small);
+}
+
+.footer-bottom-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding-top: var(--space-md);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.back-to-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-text-on-dark);
+  text-decoration: none;
+}
+
+.back-to-top .icon {
+  width: 1rem;
+  height: 1rem;
+  transition: transform var(--transition-base);
+}
+
+.back-to-top:hover,
+.back-to-top:focus-visible {
+  color: var(--color-white);
+}
+
+.back-to-top:hover .icon {
+  transform: translateY(-3px);
 }
